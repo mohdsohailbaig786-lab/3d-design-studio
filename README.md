@@ -1,8 +1,33 @@
-# 3D Design Studio v1.2
+# 3D Design Studio v1.2.1
 
-Root is the latest app. `version2/` preserves v1.0; `version3/` preserves v1.1 before this upgrade (GitHub editor normalized line endings). Three.js and the existing font remain local and unchanged.
+Root is latest. Snapshots: version2/ = v1.0, version3/ = v1.1, version4/ = v1.2. The ten v1.2 root files were preserved before root changes. GitHub's editor normalized some line endings/trailing newlines; version4 engine subsequently received snapshot-only autosave keys so opening it does not overwrite the live v1.2 project. Vendored Three.js/font and their licenses remain local; no external character assets or GLB imports.
 
-## v1.2 editing studio
+## v1.2.1 — smooth stylized characters
+
+- Continuous skinned rounded-tube limbs now have rounded caps, smoothly interpolated radii and a wider elbow/knee blend zone. Existing FK, gait and limited IK bindings are retained.
+- Spline-sampled curved torso and garment profiles replace the abrupt shoulder/chest profile bands. Matching rounded shirt sleeves cover exposed shoulder patches; cuffs/neck/caps are rounded lathe shapes.
+- Coincident-position normals are averaged at seams/poles. The existing sculpted face and descriptor controls remain; hands/feet stay rounded ellipsoid forms rather than box geometry.
+- High uses 48x32 face segments, 24 longitudinal/16 radial limb segments plus rounded caps, and 32x24 torso sampling. Lite uses 16x12 face, 14x10 limbs plus caps and 16x12 torso sampling; small ellipsoid detail budgets are reduced. No subdivision/asset downloads are required.
+- Root project version is 1.2.1; 1.0/1.1/1.2 JSON remains accepted. Character presets are still parameter-based with no format migration. Live autosave stays 3dds-project-v12. Version4 uses 3dds-project-v12-snapshot-v4 (and an isolated legacy migration key).
+- Entry point requests studio.js?v=1.2.1. Service-worker cache is scope-qualified v1.2.1; deletion is limited to version caches belonging to the exact scope, not nested snapshot scopes.
+
+### Verification on December 9, 2026
+
+Live root reported v1.2.1 and the versioned engine returned HTTP 200 matching the committed source. Actual exported 1280x720 PNG closeups of face, torso, elbow and legs were inspected, not the browser's black WebGL screenshot. Preserved v1.1/v1.2 torso PNGs show the old abrupt chest band; the new silhouette is visibly more curved. Separate sleeve/torso, wrist and hip boundaries are still visible.
+
+Two-character scene (man in shirt + female in kurta/head covering, no extra props/effects), counted from mesh geometry including ground: High 39,642 triangles (18,938 + 20,702 characters); Lite 10,886 (5,192 + 5,692). This tested High scene is below 60k. Lite is approximately 0.9k above a strict 10k two-character target, but individual character geometry is below the earlier tested Lite models. Arbitrary props, text, accessories and effects can raise totals; these are not universal caps or FPS promises.
+
+All 14 design controls changed descriptors/geometry or transforms. A character preset saved by the v1.2 snapshot loaded with its design values intact. Programmatic hand/foot IK solver tests reduced target error; Reset Pose cleared rotations, ten keyframes were accepted, and High/Lite switching produced no captured app errors. Short walk and run WebM exports played continuously without blank/frozen frames. Motion still exposes joint/garment boundaries; not every seam is eliminated.
+
+An actual 320px iframe had no document horizontal overflow and retained the phone dock's 44px-high controls. This is a browser layout check, not physical Galaxy J7 Prime/Redmi 8 performance certification. Snapshot v1.0/v1.1/v1.2 entry and engine URLs returned HTTP 200 and opened their version labels; snapshot storage keys do not use live v1.2 autosave. Opening v1.1/v1.2 left the live autosave unchanged.
+
+### Honest limitations
+
+Smooth stylized, not photorealistic or a VRoid-quality imported rig. Nose/hair/collar silhouettes can still look faceted. Meshes are not welded into one anatomical surface: shoulder sleeves can pinch/intersect, wrist/hip/garment joins remain, and extreme poses/proportions can overlap. No cloth/hair physics, facial animation or full-body collision/IK. GLB import remains a future v1.3 idea, not part of this release.
+
+The retained editing features remain in the engine, but this pass was not an exhaustive regression of every prop/material/outliner operation, every keyframe/camera/export combination, offline flight-mode behavior, pointer-driven IK gesture, or old Android FPS. Keep portable JSON backups.
+
+## Retained v1.2 editing studio
 
 - Direct viewport Move / Rotate / Scale: world-axis arrows, rings, 44px drag targets, tap selection, frame selected, keyboard arrows and numeric XYZ transforms. Empty-canvas drag still orbits.
 - Editable primitive dimensions/radius/segments; Lite caps segments at 16. Compound prop dimensions, separate part scaling and per-part color/metalness/roughness/pattern slots.
