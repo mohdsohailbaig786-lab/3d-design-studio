@@ -1,4 +1,4 @@
-# 3D Design Studio — v1.0
+# 3D Design Studio — v1.1
 
 A focused browser-based film-design studio. Roman Urdu/Hinglish controls, smooth procedural geometry and physically based materials. This is a working v1 creative slice, not a replacement for a professional sculpting/DCC package and not scanned photorealistic humans.
 
@@ -24,15 +24,22 @@ Smooth humanoid rig with face/ears/neck/torso/limbs/hands/feet; young man, boy, 
 24 primitive/composed prop choices: sphere, cylinder, beveled box, cone, torus, table, chair, tree, pillar, bookshelf, house, mountain terrain, arch, dome, lantern, open book, sword, shield, lamp post, stairs, bridge, well, cart and car. All original code-generated models. Text uses Three.TextGeometry and bundled Helvetiker. Procedural wood grain, marble, brushed metal, stripes, dots and geometric Islamic patterns. Weather effects include rain, snow, dust, sparks, point fire glow and fog. Studio/day/golden-hour/starry-night environments, warm/cool/neon key and rim lighting, soft shadows in High.
 
 ## Performance
-Start in Lite on old phones. Lite uses 16 radial segments, reduced particles, no shadows and pixel ratio capped at 1. High uses 48 radial segments for rounded primitives, more particles, shadows and pixel ratio capped at 2. Both use tone mapping (High ACES, Lite Reinhard). Heavy geometry, two characters, many props and 1080p recording can exceed old-phone memory/GPU budgets. Try 360p export and fewer props. Real Galaxy J7 Prime/Redmi 8 responsiveness must be tested on those devices; no frame-rate guarantee is made.
+Start in Lite on old phones. Lite uses 12 radial segments, reduced particles, no shadows and pixel ratio capped at 1. High uses 32 radial segments for rounded primitives, more particles, shadows and pixel ratio capped at 2. Both use tone mapping (High ACES, Lite Reinhard). Heavy geometry, two characters, many props and 1080p recording can exceed old-phone memory/GPU budgets. Try 360p export and fewer props. Real Galaxy J7 Prime/Redmi 8 responsiveness must be tested on those devices; no frame-rate guarantee is made.
 
 ## Version snapshots
 Root always contains the latest working app. Before a future major update, preserve the previous complete app under version2/ or version3/ as appropriate, with its own local scripts/assets and README noting the version. Those folders are a future snapshot convention, not extra versions already shipped. Do not edit old snapshots when updating root.
 
 ## Deliberately left for future versions
-Importing custom meshes/textures (except a user's backdrop photo), facial expressions and lip-sync, hair/fur simulation, cloth physics, more than two characters, transparent video backgrounds, advanced IK/constraints, skeletal skinning, realistic anatomy sculpting, audio tracks, multi-track editing, true depth of field, offline video encoding and physically simulated particles. Rain/fire are stylized procedural effects. Humanoids use overlapping smooth parts rather than a continuous skinned mesh. Poses are artistic approximations; refine camera and joints for a final film shot.
+Importing custom meshes/textures (except a user's backdrop photo), facial expressions and lip-sync, hair/fur simulation, cloth physics, more than two characters, transparent video backgrounds, advanced IK/constraints, full-body unified skeletal skinning, realistic anatomy sculpting, audio tracks, multi-track editing, true depth of field, offline video encoding and physically simulated particles. Rain/fire are stylized procedural effects. Elbows and knees now use continuous two-bone skinned tubes; shoulder/hip caps overlap a continuous lathed torso. This is not a unified anatomical body mesh. Poses are artistic approximations; refine camera and joints for a final film shot.
 
 ## Third-party licenses
 - three.min.js: Three.js r128, MIT, Copyright 2010–2021 Three.js Authors. Official source https://raw.githubusercontent.com/mrdoob/three.js/r128/build/three.min.js . Full notice in LICENSE-three.txt; source copyright header retained.
 - helvetiker_regular.typeface.json: Helvetiker / MAGENTA Ltd 2004, MgOpen permissive font license. Full original license retained in the font metadata and LICENSE-font.txt. Official bundled Three.js font source https://raw.githubusercontent.com/mrdoob/three.js/r128/examples/fonts/helvetiker_regular.typeface.json . No external model or texture assets.
 - App HTML/CSS/JavaScript and all procedural models/patterns are original for this project.
+
+## v1.1 realism pass
+Original procedural face layers (sclera/iris/pupils/brows/nose/lips/ears), preset proportions, clean/short/full beards, rounded hair and draped modest covering. Shaped shirt collar/cuffs, kurta stand collar and tapered trousers. Canvas weave on High; warm skin fill and soft procedural ground contact patches. Continuous skinned elbows/knees share existing pose controls. Timeline Chaal clips play walk/run in place, including WebM; pose keys remain usable. JSON v1.0 imports are accepted and saved as v1.1.
+
+Snapshot version2/ preserves the complete v1.0 app at 45d3cba6d103be64103ed29bbcd6e1b71129f792 with local assets. Root is latest.
+
+Limitations: stylized procedural humans, not photoreal scans; no cloth physics, lip sync or finger rig. Analytic two-link leg targets level the shoes and approximate a treadmill stance; there is no world-space travel foot-lock. In-place loops approximate treadmill motion; extreme poses and kurta may intersect. High contact patches are not ray-traced shadows. Lite removes weave, small facial detail and contact shadows; hardware testing on Galaxy J7 Prime / Redmi 8 is still required.
