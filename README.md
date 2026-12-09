@@ -1,3 +1,24 @@
+# 3D Design Studio v1.2
+
+Root is the latest app. `version2/` preserves v1.0; `version3/` preserves v1.1 before this upgrade (GitHub editor normalized line endings). Three.js and the existing font remain local and unchanged.
+
+## v1.2 editing studio
+
+- Direct viewport Move / Rotate / Scale: world-axis arrows, rings, 44px drag targets, tap selection, frame selected, keyboard arrows and numeric XYZ transforms. Empty-canvas drag still orbits.
+- Editable primitive dimensions/radius/segments; Lite caps segments at 16. Compound prop dimensions, separate part scaling and per-part color/metalness/roughness/pattern slots.
+- Character proportions: shoulder width, torso length/width, arm/leg length/thickness; jaw/nose/eyes/eye spacing/brow, hair volume and beard length. Original height/build, colors, garments and starter presets remain.
+- Joint overlay: tap to select, drag FK, numeric/slider rotations and Reset Pose. High includes a limited camera-plane CCD target-drag slice for hands/feet; Lite retains FK.
+- Personal localStorage library (40 assets): named character presets, objects/groups and full scenes, Load/Rename/Delete. Characters retain design/pose/transforms; scenes retain camera and keys. JSON remains the portable backup.
+- Existing two-character studio, pose library, timeline (10 keys), walk/run cycles, props/text, weather/textures/backdrop, outliner operations, grid/snap, undo/redo, camera motions, aspect guides, PNG/WebM exports, JSON/autosave and High/Lite remain in the engine.
+
+### Controls and limits
+
+Select an object, choose Move/Rotate/Scale and drag an axis handle. Use Shape/Parts for dimensions and material slots. Select a character before body/face edits. Save character preset uses the asset-name field; loading replaces the selected character and still limits the scene to two characters. Rename uses the same name field. Save object/group saves the outliner selection. Scene Load replaces the current scene (Undo available).
+
+Procedural parametric editing, not arbitrary mesh sculpting/topology editing. IK is a small unconstrained two-bone CCD slice, not a full-body rig or collision system. Extreme proportions/poses can overlap garments. Editing a beveled-box primitive currently rebuilds a plain segmented box. Hair/beard controls scale the chosen generated style, not individual strands. In-place walk/run still has treadmill/world-foot-glide: no world-space foot-lock or root travel improvement is claimed. No GLB import, facial animation rig, lip-sync, cloth/hair physics or transparent video. Local storage is per browser and may be cleared; export JSON backups. Hardware performance on actual Galaxy J7 Prime/Redmi 8 requires device testing; Lite is bounded/simplified but no hardware benchmark is claimed.
+
+## Previous v1.1 documentation (historical)
+
 # 3D Design Studio — v1.1
 
 A focused browser-based film-design studio. Roman Urdu/Hinglish controls, smooth procedural geometry and physically based materials. This is a working v1 creative slice, not a replacement for a professional sculpting/DCC package and not scanned photorealistic humans.
